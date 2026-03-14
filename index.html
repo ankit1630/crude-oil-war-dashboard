@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crude Oil $120 — Impact Cascade · India, US & World</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{--bg:#0d1117;--sf:#161b22;--sf2:#21262d;--bd:#30363d;--bd2:#444c56;--tx:#e6edf3;--tx2:#8b949e;--tx3:#6e7681;--crude:#f59e0b;--cr:#f85149;--hi:#e3b341;--md:#79c0ff;--pos:#3fb950;--pu:#d2a8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.5}
+.mono{font-family:'JetBrains Mono',monospace}
+.bebas{font-family:'Bebas Neue',cursive}
+.red{color:var(--cr)} .amber{color:var(--hi)} .green{color:var(--pos)} .blue{color:var(--md)} .crude{color:var(--crude)}
+
+/* HEADER */
+.hdr{background:linear-gradient(160deg,#1c1108 0%,#0d1117 60%);border-bottom:1px solid var(--bd);padding:20px 24px 16px}
+.hdr-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.hdr-title{font-family:'Bebas Neue',cursive;font-size:32px;color:var(--crude);line-height:1;letter-spacing:1px}
+.hdr-sub{font-size:11px;color:var(--tx2);margin-top:3px;font-family:'JetBrains Mono',monospace}
+.war-tag{background:#2d0d0d;border:1px solid var(--cr);color:var(--cr);font-size:10px;font-weight:600;padding:4px 10px;border-radius:4px;font-family:'JetBrains Mono',monospace;letter-spacing:0.5px;align-self:flex-start}
+.macro-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.mc{background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:10px 12px}
+.mc-l{font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px;font-family:'JetBrains Mono',monospace}
+.mc-v{font-size:17px;font-weight:600;font-family:'JetBrains Mono',monospace}
+.mc-d{font-size:10px;font-family:'JetBrains Mono',monospace;margin-top:1px;color:var(--tx3)}
+
+/* LAYOUT */
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.sec{padding:22px 0;border-bottom:1px solid var(--bd)}
+.sec-ttl{font-family:'Bebas Neue',cursive;font-size:20px;letter-spacing:0.5px;color:var(--tx2);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.sec-ttl .ac{color:var(--crude)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+
+/* SCENARIO BANNER */
+.scen{background:linear-gradient(90deg,#1c1108,#110e1c);border:1px solid #3d2808;border-radius:8px;padding:14px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.scen-price{font-family:'Bebas Neue',cursive;font-size:52px;color:var(--crude);line-height:1}
+.scen-div{width:1px;height:44px;background:var(--bd);flex-shrink:0}
+.scen-stats{display:flex;gap:20px;flex-wrap:wrap;flex:1}
+.ss-l{font-size:9px;color:var(--tx3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;margin-bottom:2px}
+.ss-v{font-size:14px;font-weight:600;font-family:'JetBrains Mono',monospace}
+
+/* CATEGORY TABS */
+.cat-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.ct{padding:7px 14px;border-radius:6px;border:1px solid var(--bd);background:var(--sf);color:var(--tx2);font-size:12px;font-weight:500;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:5px}
+.ct:hover{border-color:var(--bd2);color:var(--tx)}
+.ct.act{background:var(--sf2);color:var(--tx);border-color:var(--crude)}
+
+/* CASCADE */
+.casc-wrap{}
+.casc-level{margin-bottom:4px}
+.casc-lvl-hdr{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--tx3);font-family:'JetBrains Mono',monospace;display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.casc-lvl-hdr::before,.casc-lvl-hdr::after{content:'';flex:1;height:1px;background:var(--bd)}
+.casc-cards{display:grid;gap:7px;width:100%}
+.l1-g{grid-template-columns:1fr}
+.l2-g,.l3-g,.l4-g,.l5-g{grid-template-columns:repeat(4,1fr)}
+.cc{background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:10px 11px;transition:border-color 0.15s}
+.cc:hover{border-color:var(--bd2)}
+.cc.cr-s{border-left:3px solid var(--cr)}
+.cc.hi-s{border-left:3px solid var(--hi)}
+.cc.md-s{border-left:3px solid var(--md)}
+.cc.po-s{border-left:3px solid var(--pos)}
+.cc.l1{border-left:4px solid var(--crude);background:linear-gradient(90deg,#1c1108,var(--sf))}
+.cc-badge{display:inline-block;font-size:9px;font-family:'JetBrains Mono',monospace;padding:1px 5px;border-radius:3px;font-weight:600;letter-spacing:0.3px;margin-bottom:5px;text-transform:uppercase}
+.bc-cr{background:#2d0a0a;color:var(--cr)}
+.bc-hi{background:#2d200a;color:var(--hi)}
+.bc-md{background:#0a1a2d;color:var(--md)}
+.bc-po{background:#0a1f0a;color:var(--pos)}
+.cc-ttl{font-size:12px;font-weight:600;color:var(--tx);margin-bottom:4px;line-height:1.3}
+.cc-desc{font-size:11px;color:var(--tx2);line-height:1.4;margin-bottom:5px}
+.cc-stocks{font-size:10px;color:var(--tx3);font-family:'JetBrains Mono',monospace;line-height:1.5;border-top:1px solid var(--bd);padding-top:4px;margin-top:4px}
+.casc-arrow{text-align:center;color:var(--bd2);font-size:16px;margin:2px 0;line-height:1;font-family:'JetBrains Mono',monospace}
+
+/* PANEL */
+.panel{background:var(--sf);border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.ph{padding:11px 14px;border-bottom:1px solid var(--bd);font-size:11px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:0.5px;font-family:'JetBrains Mono',monospace;display:flex;justify-content:space-between;align-items:center}
+table{width:100%;border-collapse:collapse}
+thead th{padding:7px 11px;font-size:9px;font-family:'JetBrains Mono',monospace;color:var(--tx3);text-transform:uppercase;letter-spacing:0.4px;text-align:left;border-bottom:1px solid var(--bd);background:var(--bg)}
+th.r{text-align:right}
+tbody td{padding:6px 11px;border-bottom:1px solid #1e2530;font-size:12px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,0.02)}
+.sn{font-weight:500}
+.tk{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3);margin-left:3px}
+.sb{font-size:9px;padding:1px 5px;border-radius:3px;background:var(--sf2);color:var(--tx3);border:1px solid var(--bd);font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.rv{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;text-align:right;white-space:nowrap}
+.mbc{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.mbb{width:44px;height:4px;background:var(--bd);border-radius:2px;overflow:hidden;flex-shrink:0}
+.mbf{height:100%;border-radius:2px}
+
+/* FORECAST */
+.fc-row{display:grid;grid-template-columns:130px 1fr 80px 80px;gap:0;border-bottom:1px solid var(--bd);padding:8px 12px;align-items:start}
+.fc-row:last-child{border-bottom:none}
+.fc-sec{font-weight:500;font-size:12px}
+.fc-why{font-size:11px;color:var(--tx2);line-height:1.4}
+.fc-tgt{font-family:'JetBrains Mono',monospace;font-size:11px;text-align:center;padding-top:1px}
+.fc-bias{font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 6px;border-radius:3px;text-align:center;font-weight:600;text-transform:uppercase;letter-spacing:0.3px}
+.bias-bull{background:#0a1f0a;color:var(--pos)}
+.bias-bear{background:#2d0a0a;color:var(--cr)}
+.bias-neut{background:#0d0d20;color:var(--md)}
+
+/* IMPACT CARDS */
+.ic{background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:12px;margin-bottom:8px}
+.ic:last-child{margin-bottom:0}
+.ic-ttl{font-size:12px;font-weight:600;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.ic-body{font-size:11px;color:var(--tx2);line-height:1.5}
+.ic-num{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500}
+
+/* POLICY */
+.pc{background:var(--sf);border:1px solid var(--bd);border-radius:7px;padding:13px;margin-bottom:8px}
+.pc:last-child{margin-bottom:0}
+.pc-ttl{font-size:12px;font-weight:600;margin-bottom:5px;display:flex;align-items:center;justify-content:space-between}
+.pc-body{font-size:11px;color:var(--tx2);line-height:1.5}
+.pc-impact{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600}
+.pt{font-size:9px;font-family:'JetBrains Mono',monospace;padding:1px 6px;border-radius:3px;font-weight:600;text-transform:uppercase;letter-spacing:0.3px}
+.pt-f{background:#0d2a0d;color:var(--pos)}
+.pt-m{background:#2d200a;color:var(--hi)}
+.pt-s{background:#0d1a2d;color:var(--md)}
+
+/* Chart */
+.chart-box{padding:12px 14px}
+
+@media(max-width:900px){
+  .macro-grid{grid-template-columns:repeat(3,1fr)}
+  .l2-g,.l3-g,.l4-g,.l5-g{grid-template-columns:repeat(2,1fr)}
+  .two-col,.three-col{grid-template-columns:1fr}
+  .fc-row{grid-template-columns:100px 1fr}
+  .fc-tgt,.fc-bias{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-top">
+    <div>
+      <div class="hdr-title">CRUDE OIL $120 — FULL IMPACT CASCADE DASHBOARD</div>
+      <div class="hdr-sub">Iran–US–Israel War · Mar 13 2026 · India, US & Global Ripple Analysis · 5 Levels Deep</div>
+    </div>
+    <span class="war-tag">⚠ WAR SCENARIO ACTIVE · HORMUZ AT RISK</span>
+  </div>
+  <div class="macro-grid">
+    <div class="mc"><div class="mc-l">Brent Crude (if $120)</div><div class="mc-v crude">$120.00</div><div class="mc-d amber">+35% from $89</div></div>
+    <div class="mc"><div class="mc-l">India Import Bill</div><div class="mc-v red">$195B/yr</div><div class="mc-d red">+$45B vs base</div></div>
+    <div class="mc"><div class="mc-l">USD/INR Target</div><div class="mc-v red">₹88-90</div><div class="mc-d red">from ₹84.5</div></div>
+    <div class="mc"><div class="mc-l">India CPI Forecast</div><div class="mc-v red">6.5-7%</div><div class="mc-d red">breach RBI 6% cap</div></div>
+    <div class="mc"><div class="mc-l">Nifty 50 Risk</div><div class="mc-v red">21,500</div><div class="mc-d red">P/E 15-16x vs 18x</div></div>
+    <div class="mc"><div class="mc-l">RBI Rate Hike Risk</div><div class="mc-v amber">+50-75bps</div><div class="mc-d amber">repo to 7.25%</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ═══════════════════════════ SECTION 1: CASCADE ═══════════════════════════ -->
+<div class="sec">
+  <div class="sec-ttl">LEVEL <span class="ac">1→5</span> IMPACT CASCADE — Select a Category</div>
+
+  <div class="scen">
+    <div class="scen-price">$120</div>
+    <div class="scen-div"></div>
+    <div class="scen-stats">
+      <div><div class="ss-l">War started</div><div class="ss-v amber">Feb 28, 2026</div></div>
+      <div><div class="ss-l">Current Brent (est)</div><div class="ss-v red">~$102</div></div>
+      <div><div class="ss-l">Hormuz scenario</div><div class="ss-v red">+$18-25 spike</div></div>
+      <div><div class="ss-l">India crude import</div><div class="ss-v">85% of need</div></div>
+      <div><div class="ss-l">Gulf remittances at risk</div><div class="ss-v amber">$51.4B/yr</div></div>
+      <div><div class="ss-l">FII sold (8 days)</div><div class="ss-v red">₹45,000 Cr</div></div>
+    </div>
+  </div>
+
+  <div class="cat-tabs" id="catTabs"></div>
+  <div class="casc-wrap" id="cascWrap"></div>
+</div>
+
+<!-- ═══════════════════════════ SECTION 2: STOCKS ═══════════════════════════ -->
+<div class="sec">
+  <div class="sec-ttl">INDIA STOCKS — <span class="ac">REAL 25-DAY IMPACT</span> (Feb 17 → Mar 13, 2026)</div>
+  <div class="two-col">
+    <div class="panel">
+      <div class="ph">
+        <span>War-period returns · 76 stocks</span>
+        <span>
+          <select id="secFilter" onchange="renderStocks()" style="background:var(--sf2);border:1px solid var(--bd);color:var(--tx);font-size:10px;padding:3px 6px;border-radius:4px;cursor:pointer">
+            <option value="all">All sectors</option>
+            <option value="Banking">Banking</option>
+            <option value="IT">IT</option>
+            <option value="Energy">Energy</option>
+            <option value="Power">Power</option>
+            <option value="Auto">Auto</option>
+            <option value="Pharma">Pharma</option>
+            <option value="FMCG">FMCG</option>
+            <option value="Cement">Cement</option>
+            <option value="Defence">Defence</option>
+            <option value="Infra">Infra</option>
+            <option value="Real Estate">Real Estate</option>
+            <option value="NBFC">NBFC</option>
+            <option value="Insurance">Insurance</option>
+          </select>
+        </span>
+      </div>
+      <div style="overflow:hidden;max-height:480px;overflow-y:auto">
+      <table>
+        <thead><tr><th>Stock</th><th>Sector</th><th class="r">Feb 17</th><th class="r">Mar 13</th><th class="r">Return</th></tr></thead>
+        <tbody id="stockTbody"></tbody>
+      </table>
+      </div>
+    </div>
+    <div>
+      <div class="panel" style="margin-bottom:14px">
+        <div class="ph">Sector average returns (war period)</div>
+        <div class="chart-box" style="height:260px;position:relative">
+          <canvas id="sectorChart"></canvas>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ph">Crude $120 → Category Impact Summary</div>
+        <div style="padding:12px">
+          <div id="catSummary"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ SECTION 3: US & GLOBAL ═══════════════════════ -->
+<div class="sec">
+  <div class="sec-ttl">US & <span class="ac">GLOBAL</span> IMPACT at $120</div>
+  <div class="three-col">
+    <div>
+      <div class="ph" style="background:var(--sf);border:1px solid var(--bd);border-radius:8px 8px 0 0;padding:10px 14px;font-size:11px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:0.5px">🇺🇸 United States</div>
+      <div style="background:var(--sf);border:1px solid var(--bd);border-top:none;border-radius:0 0 8px 8px;padding:10px">
+        <div class="ic"><div class="ic-ttl"><span class="ic-num red">$4.80-5.20</span> Gasoline/gallon</div><div class="ic-body">US pump price surges from ~$3.50; consumer spending on other goods drops $80B/year.</div></div>
+        <div class="ic"><div class="ic-ttl"><span class="ic-num red">Fed in a bind</span></div><div class="ic-body">Oil-driven inflation forces Fed to hold rates higher; rate cut timeline pushed to 2027. Mortgage rates stay at 7%+.</div></div>
+        <div class="ic"><div class="ic-ttl"><span class="ic-num green">US shale benefits</span></div><div class="ic-body">$120 crude makes all US shale profitable; Permian rig count jumps. ExxonMobil, Chevron profits surge.</div></div>
+        <div class="ic"><div class="ic-ttl"><span class="ic-num red">Recession risk 40%</span></div><div class="ic-body">Every $10 oil shock historically cuts US GDP by 0.1-0.2%. $30 shock = meaningful recession risk in 12-18 months.</div></div>
+        <div class="ic"><div class="ic-ttl"><span class="ic-num amber">SPR deployment</span></div><div class="ic-body">US has 360M bbl in Strategic Petroleum Reserve. Biden-era precedent: can release 1M bbl/day for 6 months.</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="ph" style="background:var(--sf);border:1px solid var(--bd);border-radius:8px 8px 0 0;padding:10px 14px;font-size:11px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:0.5px">🌍 Global Impact</div>
+      <div style="background:var(--sf);border:1px solid var(--bd);border-top:none;border-radius:0 0 8px 8px;padding:10px">
+        <div class="ic"><div class="ic-ttl"><span class="ic-num red">EM oil importers crushed</span></div><div class="ic-body">Pakistan, Egypt, Turkey, Sri Lanka face BoP crises. IMF emergency facilities tapped. Bangladesh, Philippines strain.</div></div>
+        <div class="ic"><div class="ic-ttl"><span class="ic-num green">Gulf states windfall</span></div><div class="ic-body">Saudi Arabia, UAE, Kuwait earn extra $250B+/year. Gulf SWFs increase India investment (silver lining for India).</div></div>
+        <div class="ic"><div class="ic-ttl"><span class="ic-num red">Global food crisis</span></div><div class="ic-body">Fertilizer costs up 25-30% → food prices spike. FAO food index at 10-year highs. Wheat/rice +15-20%.</div></div>
+        <div class="ic"><div class="ic-ttl"><span class="ic-num amber">LNG price explosion</span></div><div class="ic-body">Europe/Asia scramble for LNG as Hormuz risk grows. Henry Hub gas to $8-10/mmbtu. Energy inflation global.</div></div>
+        <div class="ic"><div class="ic-ttl"><span class="ic-num red">China slowdown</span></div><div class="ic-body">China imports 10M bbl/day. At $120, adds $130B to import bill. Exports fall as global demand slows.</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="ph" style="background:var(--sf);border:1px solid var(--bd);border-radius:8px 8px 0 0;padding:10px 14px;font-size:11px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:0.5px">🇮🇳 India Specific</div>
+      <div style="background:var(--sf);border:1px solid var(--bd);border-top:none;border-radius:0 0 8px 8px;padding:10px">
+        <div class="ic"><div class="ic-ttl"><span class="ic-num red">₹25 lakh Cr wiped</span></div><div class="ic-body">Market cap erosion already: ₹25L Cr gone since war. At $120, further ₹10-15L Cr risk.</div></div>
+        <div class="ic"><div class="ic-ttl"><span class="ic-num red">CAD 3.5% of GDP</span></div><div class="ic-body">From 1.5% to 3.5% — uncomfortable. In 2013, 4.8% CAD caused currency crisis. ₹ risk real.</div></div>
+        <div class="ic"><div class="ic-ttl"><span class="ic-num amber">Gulf remittances at risk</span></div><div class="ic-body">9.1M Indians in Gulf. If war spreads, remittances fall $10-15B. UP, Bihar, Kerala hardest hit.</div></div>
+        <div class="ic"><div class="ic-ttl"><span class="ic-num red">OMC subsidy crisis</span></div><div class="ic-body">HPCL/BPCL/IOC need ₹8-12/litre govt support or retail price hike. Neither is easy politically.</div></div>
+        <div class="ic"><div class="ic-ttl"><span class="ic-num green">Coal India + Defence</span></div><div class="ic-body">Coal India (domestic energy security) and Solar Industries/HAL (defence) are clear beneficiaries in this scenario.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ SECTION 4: FORECAST ═══════════════════════════ -->
+<div class="sec">
+  <div class="sec-ttl">NEXT WEEK <span class="ac">SECTOR FORECAST</span> (Crude at $100-120 scenario)</div>
+  <div class="two-col">
+    <div class="panel">
+      <div class="ph">Sector outlook · next 5 trading days</div>
+      <div class="fc-row" style="background:var(--bg);border-bottom:1px solid var(--bd)">
+        <span style="font-size:9px;color:var(--tx3);font-family:'JetBrains Mono',monospace;text-transform:uppercase">SECTOR</span>
+        <span style="font-size:9px;color:var(--tx3);font-family:'JetBrains Mono',monospace;text-transform:uppercase">THESIS</span>
+        <span style="font-size:9px;color:var(--tx3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;text-align:center">TARGET</span>
+        <span style="font-size:9px;color:var(--tx3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;text-align:center">BIAS</span>
+      </div>
+      <div id="forecastRows"></div>
+    </div>
+    <div>
+      <div class="panel">
+        <div class="ph">What happens to stocks at different crude prices</div>
+        <div class="chart-box" style="height:220px;position:relative"><canvas id="crudeScenChart"></canvas></div>
+      </div>
+      <div style="margin-top:14px">
+        <div style="background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:14px">
+          <div style="font-size:11px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;font-family:'JetBrains Mono',monospace">Key triggers to watch</div>
+          <div id="triggers"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ SECTION 5: POLICY ═══════════════════════════ -->
+<div class="sec">
+  <div class="sec-ttl">POLICY <span class="ac">ARSENAL</span> — What Can Stop / Reverse The Impact</div>
+  <div class="three-col">
+    <div>
+      <div style="font-size:11px;font-weight:600;color:var(--pos);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;font-family:'JetBrains Mono',monospace">⚡ Immediate (0-30 days)</div>
+      <div class="pc">
+        <div class="pc-ttl"><span>Ceasefire / Peace Deal</span><span class="pc-impact green">Crude -$20-30</span></div>
+        <div class="pc-body">Single biggest lever. War ends → Hormuz reopens → Brent falls $20-30 in 48 hours. Nifty +10-15% in 1 week.</div>
+      </div>
+      <div class="pc">
+        <div class="pc-ttl"><span>US SPR Emergency Release</span><span class="pc-impact amber">Crude -$5-8</span></div>
+        <div class="pc-body">Biden precedent: 180M bbl released in 2022. US has 360M bbl. IEA coordinated release adds 60M bbl globally. Buys time.</div>
+      </div>
+      <div class="pc">
+        <div class="pc-ttl"><span>India Excise Duty Cut</span><span class="pc-impact green">Retail -₹8-12/L</span></div>
+        <div class="pc-body">Modi govt can cut central excise on petrol/diesel (did in Nov 2021, May 2022). Prevents domestic inflation pass-through. Fiscal cost: ~₹1 lakh crore/year.</div>
+      </div>
+      <div class="pc">
+        <div class="pc-ttl"><span>RBI Forex Swap Line</span><span class="pc-impact amber">Rupee +1-2%</span></div>
+        <div class="pc-body">RBI intervenes in spot + forward markets to defend ₹. Can sell $5-8B/week without depleting reserves significantly. Stabilizes sentiment.</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:600;color:var(--hi);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;font-family:'JetBrains Mono',monospace">📅 Near-Term (1-3 months)</div>
+      <div class="pc">
+        <div class="pc-ttl"><span>OPEC+ Emergency Production Hike</span><span class="pc-impact amber">Crude -$10-15</span></div>
+        <div class="pc-body">Saudi Arabia has ~2M bbl/day spare capacity. UAE + Kuwait another 1M. If triggered, adds 3M bbl/day — significant supply response. Political will needed.</div>
+      </div>
+      <div class="pc">
+        <div class="pc-ttl"><span>Iran Nuclear Deal / Sanctions Lift</span><span class="pc-impact green">Crude -$15-20</span></div>
+        <div class="pc-body">Iran can add 1.5-2M bbl/day within 3-6 months of sanctions removal. Ironically, the war's end could accelerate this diplomatic track.</div>
+      </div>
+      <div class="pc">
+        <div class="pc-ttl"><span>Coal India Acceleration</span><span class="pc-impact amber">Saves $8-10B</span></div>
+        <div class="pc-body">Shift power generation from gas/naphtha to domestic coal. Coal India has capacity to ramp up 50-60Mt production. Reduces LNG import dependency.</div>
+      </div>
+      <div class="pc">
+        <div class="pc-ttl"><span>US Shale Ramp-Up</span><span class="pc-impact amber">Crude -$5-8</span></div>
+        <div class="pc-body">$120 crude makes every US shale play profitable. Rig count responds in 30-60 days. Full production increase in 90-120 days: +500K bbl/day.</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:600;color:var(--md);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;font-family:'JetBrains Mono',monospace">🏗 Structural (3-18 months)</div>
+      <div class="pc">
+        <div class="pc-ttl"><span>Demand Destruction (Natural)</span><span class="pc-impact amber">Crude -$10-20</span></div>
+        <div class="pc-body">High prices kill their own demand. Asia demand drops 1-2M bbl/day at sustained $120. Historical pattern: 12-18 month lag before demand falls enough to rebalance.</div>
+      </div>
+      <div class="pc">
+        <div class="pc-ttl"><span>India Strategic Petroleum Reserve</span><span class="pc-impact amber">13-15 days buffer</span></div>
+        <div class="pc-body">India has 5.33 MMT SPR at Vishakhapatnam, Mangaluru, Padur. ~13-15 days of consumption. Limited but buys time. Govt considering expanding to 30-day buffer.</div>
+      </div>
+      <div class="pc">
+        <div class="pc-ttl"><span>Renewable Energy Acceleration</span><span class="pc-impact blue">Long-term: decisive</span></div>
+        <div class="pc-body">India's 500GW renewable target by 2030 would cut crude import dependency by 30-35%. Adani Green, NTPC Renewables, Tata Power are structural beneficiaries. But takes 3-5 years for meaningful impact.</div>
+      </div>
+      <div class="pc">
+        <div class="pc-ttl"><span>EV Adoption Acceleration</span><span class="pc-impact blue">2-5 yr payoff</span></div>
+        <div class="pc-body">$120 crude dramatically improves EV economics. India EV penetration accelerating; every 1% penetration = 25K bbl/day reduction. M&M Electric, Tata Motors EV gain.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<div style="text-align:center;padding:16px;font-size:11px;color:var(--tx3);font-family:'JetBrains Mono',monospace;border-top:1px solid var(--bd);margin-top:4px">
+  Nifty 100 War Tracker · Mar 13 2026 · Real Fyers API data · Iran–US–Israel War analysis · All numbers are estimates/scenarios
+</div>
+
+<script>
+// ============ CASCADE DATA ============
+const CASCADES = {
+  fuel: {
+    title:"Fuel & Energy Costs", icon:"⛽", color:"#f59e0b",
+    levels:[
+      [{title:"Crude $120: Fuel Cost Surge", desc:"India's transport, industrial, and consumer sectors all face direct energy cost shock. Fuel = foundation of cost structure for every business.", sev:"cr", stocks:"Affects all 76+ Nifty stocks directly or indirectly", l:"LEVEL 1 — PRIMARY SHOCK"}],
+      [{title:"Transport logistics +20%",desc:"Road freight, last-mile delivery, rail fuel surcharge, port costs all spike.",sev:"cr",stocks:"FMCG, Retail, E-commerce all hit · IndiGo (ATF)"},
+       {title:"Aviation fuel (ATF) +40%",desc:"Fuel = 35-40% of IndiGo's operating costs. ATF from ₹95k/kl → ₹130k/kl.",sev:"cr",stocks:"IndiGo: -16.3% · SpiceJet (unlisted)"},
+       {title:"Industrial energy +15%",desc:"Factory power costs, kiln firing (cement), smelting (metals) all more expensive.",sev:"hi",stocks:"UltraTech, Tata Steel, JSW Steel, Hindalco"},
+       {title:"OMC under-recovery +₹8-12/L",desc:"Refiners buy crude at $120 but can't pass through fully. Govt faces fuel hike or subsidy dilemma.",sev:"cr",stocks:"HPCL: -18.3% · BPCL: -14.7% · IOC: -10.5%"}],
+      [{title:"FMCG distribution +8-12%",desc:"HUL, ITC, Nestle logistics networks: vans, warehouses, delivery all cost more. Cannot absorb fully.",sev:"hi",stocks:"HUL: -6.5% · ITC: -5.3% · Nestle: -6.2%"},
+       {title:"Airfare +25-30%",desc:"IndiGo raises fares. Leisure travel demand falls. Business travel budget cuts. Tourism sector contracts.",sev:"cr",stocks:"IndiGo compounding · Hotels/Tourism"},
+       {title:"Cement production cost +₹400/tonne",desc:"Energy = 40% of cement cost; power + petcoke both up. Margin squeeze brutal.",sev:"cr",stocks:"UltraTech: -18.1% · Ambuja: -18.8% · Grasim: -11.5%"},
+       {title:"Steel production costs up",desc:"Blast furnace energy, coking coal (imported), and scrap all cost more. Margins compress.",sev:"hi",stocks:"Tata Steel: -10.7% · JSW Steel: -10.2%"}],
+      [{title:"FMCG EBITDA -200-400bps",desc:"Volume growth sacrificed to protect margins. Price hikes possible but test demand elasticity.",sev:"hi",stocks:"Dabur: -11.3% · Godrej CP: -14.6%"},
+       {title:"Cement misses earnings",desc:"Weak demand + high costs = double whammy. Capacity utilization falls. New projects deferred.",sev:"cr",stocks:"Whole cement sector trades at distressed P/E"},
+       {title:"IndiGo potential losses",desc:"2022 déjà vu: last time ATF spiked, IndiGo reported multi-quarter losses. Same risk now.",sev:"cr",stocks:"IndiGo: -16.3% · recovery needs $85 crude"},
+       {title:"Auto input costs +5-8%",desc:"Steel, aluminum (energy-intensive), plastic components all cost more. OEM margins squeeze.",sev:"hi",stocks:"Maruti: -16.2% · M&M: -16.5% · Eicher: -15.5%"}],
+      [{title:"Mass earnings downgrades",desc:"FY27 EPS consensus cut 8-12% across consumer/industrial. Analysts cut targets. P/E re-rates.",sev:"cr",stocks:"Broad market downside: Nifty 50 to 21,500"},
+       {title:"OMC credit risk",desc:"HPCL, BPCL need sovereign support or debt rises. Under-recovery of ₹25,000+ Cr annually.",sev:"cr",stocks:"HPCL, BPCL, IOC: watch for downgrade"},
+       {title:"Demand destruction begins",desc:"High prices kill demand. 6-9 month lag. Eventually rebalances crude market.",sev:"md",stocks:"Auto volume -10-15% YoY · Aviation -12%"},
+       {title:"Coal India outperforms",desc:"Domestic coal replaces imported LNG for power. Structural beneficiary of oil shock.",sev:"po",stocks:"Coal India: +10.6% · NTPC +4.3%"}]
+    ]
+  },
+  trade: {
+    title:"Trade & Currency", icon:"💱", color:"#ef4444",
+    levels:[
+      [{title:"India Import Bill: +$40-50B/Year",desc:"India imports 85% of crude. At $120/bbl, annual oil import bill swells to $190-200B — highest ever. Forces current account to deteriorate sharply.",sev:"cr",stocks:"Macro shock to entire market",l:"LEVEL 1 — PRIMARY SHOCK"}],
+      [{title:"CAD widens to 3.5% of GDP",desc:"From comfortable 1.5% → uncomfortable 3.5%. Above 4% (2013 level) = BoP crisis territory.",sev:"cr",stocks:"Nifty P/E compression · FII flight"},
+       {title:"Rupee at ₹87-90/USD",desc:"RBI has to defend rupee via USD selling from forex reserves. ₹ depreciates 5-7% from current levels.",sev:"hi",stocks:"IT exporters benefit · Importers hurt more"},
+       {title:"Forex reserves depleted $20-25B",desc:"RBI burns reserves defending ₹. From $670B toward $645-650B. Creates anxiety about reserve adequacy.",sev:"hi",stocks:"Confidence shock if reserves fall fast"},
+       {title:"Oil subsidy bill explodes",desc:"Govt must choose: retail price hike (inflation) or government subsidy (fiscal deficit). Neither is good.",sev:"cr",stocks:"HPCL, BPCL, IOC: under-recovery risk"}],
+      [{title:"IT sector: USD revenue +6-8%",desc:"Rupee depreciation means TCS earns ₹25,000/dollar vs ₹22,000. Same dollar revenue = more rupees.",sev:"po",stocks:"TCS, Infosys, HCL, Wipro: sector outperforms"},
+       {title:"Import-dependent sectors hurt more",desc:"Electronics, pharma APIs (China), edible oil, coal — all cost more in ₹ terms.",sev:"hi",stocks:"Godrej CP (palm oil) · Dixon: -12%"},
+       {title:"₹ weakness → feedback loop",desc:"Weaker ₹ → costlier oil imports in ₹ → more inflation → weaker ₹. Self-reinforcing unless broken.",sev:"cr",stocks:"All importers doubly squeezed"},
+       {title:"Fiscal deficit pressure +0.4% GDP",desc:"Subsidy cost + lower growth = tax revenue miss. Fiscal consolidation roadmap delayed.",sev:"hi",stocks:"G-Sec yields rise · Banks hold G-Secs"}],
+      [{title:"Pharma export advantage amplified",desc:"Dollar-denominated exports worth more. Sun Pharma, Dr Reddys EPS upgrades on ₹ depreciation.",sev:"po",stocks:"Sun Pharma: +6.2% · Dr Reddys: +2.1%"},
+       {title:"Gold import surge",desc:"Indians buy gold as ₹ hedge. Adds $5-8B to import bill. Ironically worsens CAD further.",sev:"md",stocks:"Muthoot Finance resilient: -4.7% only"},
+       {title:"India sovereign rating watch",desc:"S&P/Moody's warn on fiscal slippage. India at BBB- (lowest investment grade). Downgrade = forced FII selling.",sev:"hi",stocks:"FII bond outflows accelerate · Bank NII"},
+       {title:"MSCI India weight at risk",desc:"If earnings fall + FII outflows → MSCI rebalances → India weight cut → more forced selling.",sev:"hi",stocks:"Nifty 50 passive fund outflows possible"}],
+      [{title:"Bond yield spike to 8%+",desc:"10-year G-Sec from 7.1% → 8%+ as RBI hikes and fiscal worsens. Insurance, REITs most hurt.",sev:"cr",stocks:"LIC: -11.1% · HDFC Life: -10.9%"},
+       {title:"IT becomes relative safe haven",desc:"Sector rotation: FROM banks/auto/cement INTO IT exporters. Nifty IT outperforms broader index by 8-12%.",sev:"po",stocks:"TCS, Infosys: relative outperformers"},
+       {title:"BoP crisis risk (tail scenario)",desc:"If war lasts 12+ months with $120+ crude, India risks 2013-style taper tantrum. Rare but possible.",sev:"cr",stocks:"Systemic: all stocks -20% from here"},
+       {title:"Rupee snapback on war end",desc:"Ceasefire → Hormuz safe → crude -$25 → ₹ recovers 3-5% in days. Short-term opportunity in importers.",sev:"po",stocks:"Godrej CP, Marico, auto OEMs rally"}]
+    ]
+  },
+  inflation: {
+    title:"Inflation & Rate Hike", icon:"📈", color:"#f97316",
+    levels:[
+      [{title:"India CPI Breaches 6% RBI Ceiling",desc:"Fuel cost pass-through + food inflation combo pushes CPI from current 4.5% to 6-7%. RBI officially in breach of mandate. Forces rate action.",sev:"cr",stocks:"Rate-sensitive sectors most at risk",l:"LEVEL 1 — PRIMARY SHOCK"}],
+      [{title:"RBI emergency hike 50-75bps",desc:"MPC forced to act at next meeting. Repo from 6.5% → 7.0-7.25%. Kills rate-cut narrative.",sev:"cr",stocks:"Banks, NBFCs, Real Estate: re-rate down"},
+       {title:"Food inflation +3-5%",desc:"Transport cost passes through to food. Vegetables, dairy, processed food up. Rural + urban both hit.",sev:"hi",stocks:"All FMCG consumer demand falls"},
+       {title:"WPI spikes to 8-10%",desc:"Wholesale prices surge. Input cost for all manufacturers rises. Manufacturing EBITDA pressure.",sev:"cr",stocks:"B2B sector: Pidilite, Havells, Voltas"},
+       {title:"Real wage erosion",desc:"Inflation at 7% vs wage growth of 5% = 2% real wage decline. Purchasing power falls.",sev:"hi",stocks:"Consumer discretionary: Trent, Titan, Zomato"}],
+      [{title:"Home loan EMI +₹3,000-5,000/mo",desc:"₹25L loan: at 9% EMI ₹22,490; at 9.75% EMI ₹23,430. Monthly burden up ₹940. Multiplied by millions of borrowers.",sev:"hi",stocks:"DLF: -15.6% · Real estate demand -20%"},
+       {title:"Auto loan more expensive",desc:"2-wheeler financing hit especially hard. Rural borrowers take EMI hike worst. Discretionary deferral.",sev:"hi",stocks:"Maruti: -16.2% · Hero: -5.2% · Bajaj Auto: -8%"},
+       {title:"FMCG volume compression",desc:"Consumers trade down. Rural demand -5-8%. Urban discretionary FMCG also falls. Volume misses.",sev:"hi",stocks:"HUL, Dabur, Godrej CP all guide lower"},
+       {title:"Zomato/food delivery slows",desc:"A ₹300 meal now ₹400+ with delivery. Discretionary ordering falls 15-20% in inflation-hit households.",sev:"hi",stocks:"Eternal (Zomato): -24.1% · Biggest loser"}],
+      [{title:"NBFC cost of funds +75-100bps",desc:"Higher repo → higher borrowing costs for NBFCs → passed to borrowers. NIM compression and volume slowdown.",sev:"hi",stocks:"Bajaj Finance: -15.6% · Chola: -11.6%"},
+       {title:"Real estate volumes -20-30%",desc:"Rate + EMI shock kills new launches. Developer cash flows stressed. Unsold inventory rises.",sev:"cr",stocks:"DLF: -15.6% · Trent: -17.2% (retail RE)"},
+       {title:"MF SIP redemptions rise",desc:"Household savings squeezed by inflation. SIP pauses/stops increase by 15-20%. Market loses DII cushion.",sev:"md",stocks:"Liquidity pressure: bid-ask widens"},
+       {title:"SBI Cards: spend slows",desc:"Credit card spend first to be cut by inflation-hit consumers. Delinquency rises at lower income levels.",sev:"hi",stocks:"SBI Cards: -8.7% · LTV risk rises"}],
+      [{title:"Nifty P/E compression: 15-16x",desc:"Higher discount rate (bond yield 8%) → Fair P/E falls from 18x to 15-16x → 15-17% downside to Nifty.",sev:"cr",stocks:"Nifty 50 downside: 21,500-22,000"},
+       {title:"NBFC NPA cycle risk",desc:"Retail borrowers stressed by higher EMI + food inflation → defaults rise. NPA ratio climbs 50-100bps.",sev:"hi",stocks:"Shriram Finance: -7.1% · Cholamandalam: -11.6%"},
+       {title:"Insurance investment income improves",desc:"Higher bond yields benefit insurers' fixed-income book. Partial offset to falling equity NAV.",sev:"po",stocks:"LIC, SBI Life, HDFC Life: partial recovery"},
+       {title:"Rate cut cycle delayed to FY27-28",desc:"RBI was expected to cut 75-100bps in FY26. Now hiking instead. All rate-sensitive sectors lose 2 years of tailwind.",sev:"cr",stocks:"Banks, RE, NBFCs: 2-year thesis disrupted"}]
+    ]
+  },
+  supply: {
+    title:"Supply Chain Impact", icon:"🏭", color:"#8b5cf6",
+    levels:[
+      [{title:"Crude-Derived Input Costs Surge Across Industries",desc:"70-75% of industrial chemicals, polymers, fertilizers, and specialty chemicals derive from crude oil. $120 crude triggers cascading cost inflation across manufacturing value chains.",sev:"cr",stocks:"Paint, FMCG, Tyres, Chemicals, Agri inputs",l:"LEVEL 1 — PRIMARY SHOCK"}],
+      [{title:"Polymer/plastics +20-30%",desc:"Naphtha cracking economics worsen. HDPE, LLDPE, PVC, PET all spike. Packaging input inflation.",sev:"hi",stocks:"FMCG (packaging) · Consumer goods"},
+       {title:"Fertilizer costs +20-30%",desc:"Ammonia (from natural gas, crude-linked) is key fertilizer feedstock. DAP, Urea input costs up.",sev:"cr",stocks:"Chambal, Coromandel (benefit on price rise)"},
+       {title:"Paint raw materials up 25%",desc:"TiO2, solvents (toluene, xylene), and binders are crude derivatives. All spike simultaneously.",sev:"cr",stocks:"Asian Paints: -8.4% · Pidilite: -9.4%"},
+       {title:"Specialty chemicals input inflation",desc:"Benzene, toluene, xylene — all petroleum-derived. Fine chemicals, pharma intermediates more expensive.",sev:"hi",stocks:"Pidilite: -9.4% · SRF, Deepak Nitrite"}],
+      [{title:"FMCG packaging cost +8-12%",desc:"Plastic bottles, sachets, laminated packaging, PET containers all cost more. Cannot cut packaging.",sev:"md",stocks:"HUL: -6.5% · Marico: -2.8% · Dabur: -11.3%"},
+       {title:"Farm input inflation",desc:"Fertilizer + diesel for tractors + pesticides (crude derivatives). Farm input costs up ₹3,000-5,000/acre.",sev:"hi",stocks:"Rural demand falls · Hero MotoCorp rural"},
+       {title:"Paint sector gross margins -300bps",desc:"Asian Paints gross margin falls from 42% → 39%. Berger, Kansai Nerolac similarly affected.",sev:"cr",stocks:"Asian Paints: -8.4% · Price hike needed"},
+       {title:"Tyre sector raw material spike",desc:"Natural rubber (dollar-denominated) + carbon black (crude derivative) both surge.",sev:"hi",stocks:"MRF, Apollo Tyres: margin pressure (not tracked)"}],
+      [{title:"FMCG margin dilemma",desc:"Raise prices (lose volume) OR protect volume (lose margin). No good answer. Both options hurt EPS.",sev:"hi",stocks:"Godrej CP: -14.6% · Dabur: -11.3%"},
+       {title:"Farm profitability falls",desc:"Input costs up, MSP doesn't rise fast enough → rural income stress → discretionary spending falls.",sev:"cr",stocks:"Hero MotoCorp: -5.2% · 2-wheeler rural demand"},
+       {title:"Infrastructure cost overruns",desc:"Polymer pipes, insulation, coatings, bitumen all cost more. L&T fixed-price contracts stressed.",sev:"hi",stocks:"L&T: -18.3% · Havells: -7.5%"},
+       {title:"Pidilite/adhesives benefit relatively",desc:"Construction activity may slow but Pidilite has pricing power. Market leader with 70% market share.",sev:"po",stocks:"Pidilite: -9.4% (structural strength preserved)"}],
+      [{title:"Rural consumption structural dip",desc:"2 successive years of high input costs → farmers cut discretionary spend → rural FMCG/auto suffers.",sev:"cr",stocks:"Hero MotoCorp, Dabur, Marico rural business"},
+       {title:"Supply chain reshoring incentive",desc:"High crude prices make domestic polymer/chemical production more attractive. Reliance, GAIL benefit.",sev:"po",stocks:"Reliance: -3.5% · GAIL: -10% (gas prices)"},
+       {title:"Paint sector consolidation",desc:"Smaller regional players exit; Asian Paints and Berger gain market share long-term at the cost of short-term margin pain.",sev:"po",stocks:"Asian Paints long-term case strengthens"},
+       {title:"EV + Solar accelerate structurally",desc:"High crude makes alt-energy economics obvious. Coal India, NTPC, Adani Green compete for capital.",sev:"po",stocks:"Coal India: +10.6% · NTPC: +4.3% · Tata Power: +3.5%"}]
+    ]
+  },
+  markets: {
+    title:"Capital Markets & FII", icon:"📊", color:"#06b6d4",
+    levels:[
+      [{title:"Global Risk-Off: FII Flee Emerging Markets",desc:"Oil shock = global stagflation fear = risk-off. FII treat India as oil-import-vulnerable EM. Already sold ₹45,000 Cr in 8 days. More to come at $120.",sev:"cr",stocks:"Already seen: Nifty -7%, Sensex -6.8%",l:"LEVEL 1 — PRIMARY SHOCK"}],
+      [{title:"FII sell ₹45,000 Cr (done + more)",desc:"Worst 8-day FII selling since Jan 2025. At $120 crude, estimate another ₹20-30K Cr in next 4 weeks.",sev:"cr",stocks:"All large-cap Nifty 50 stocks impacted"},
+       {title:"India VIX spikes to 22-28",desc:"Fear gauge elevated. Options premiums expensive. Hedging costs surge. HNIs reduce leverage.",sev:"hi",stocks:"Options strategies disrupted · IV up"},
+       {title:"USD strengthens vs all EMs",desc:"Dollar Index (DXY) to 106-108. ALL EM currencies under pressure. ₹ is just one of many.",sev:"hi",stocks:"IT benefits: TCS, Infosys, HCL, Wipro"},
+       {title:"Gold rallies to $3,200-3,500",desc:"Safe haven bid. Physical gold demand in India rises as ₹ hedge. Jewellery retailers mixed.",sev:"md",stocks:"Titan: -2.3% (jewellery surprisingly resilient)"}],
+      [{title:"Nifty P/E de-rating: 15-16x",desc:"From current 18x justified. Higher bond yield (8%) + lower growth = fair value 15-16x. Downside: 21,500.",sev:"cr",stocks:"Nifty 50 further downside 7-10%"},
+       {title:"Midcap/Smallcap illiquidity",desc:"Bid-ask spreads widen. Institutional selling crushes mid/small caps by 15-25% from Feb 28.",sev:"cr",stocks:"Trent: -17.2% · Eicher: -15.5% · Dixon: -12%"},
+       {title:"Defence/Energy gets re-rated UP",desc:"War = defence orders. Energy security = coal/power bid. These become the only 'safe' sectors.",sev:"po",stocks:"Solar Inds: +8.8% · Coal India: +10.6% · BEL: -0.6%"},
+       {title:"DII buying: partial cushion",desc:"Indian MFs have ₹20,000+ Cr monthly SIP inflow. Provides floor but can't offset FII tsunami at $120.",sev:"md",stocks:"Keeps market from free-fall"}],
+      [{title:"IPO market effectively frozen",desc:"No company IPOs in volatile conditions. 6-12 month pipeline delay. Investment banks lose fee income.",sev:"hi",stocks:"New listings cold · No price discovery"},
+       {title:"Equity MF redemption risk",desc:"If Nifty falls another 10-15%, panic retail redemptions begin. Structural risk to SIP culture.",sev:"hi",stocks:"Broad market: potential for sharp fall"},
+       {title:"Pharma + IT: sector safe havens",desc:"Exporters with USD revenue + defensive demand = preferred holdings. Rotation INTO these two sectors.",sev:"po",stocks:"Sun Pharma: +6.2% · IT outperforms broadly"},
+       {title:"REIT and InvIT selloff",desc:"Rising yields make income-paying instruments less attractive vs bonds. Embassy REIT, Nexus, InvITs fall.",sev:"hi",stocks:"Real assets yield becomes unattractive"}],
+      [{title:"War ends: sharp recovery",desc:"Ceasefire → Brent -$25 in days → Nifty +8-12% in 2 weeks. ALL sectors rally except defence.",sev:"po",stocks:"Best trigger: peace deal. Short squeeze potential"},
+       {title:"Prolonged war: SIP culture test",desc:"6+ months at $120 → Nifty -20%+ from peak → retail investors pause SIPs → structural damage.",sev:"cr",stocks:"Market structure risk if war lasts 12 months"},
+       {title:"PE/VC funding winter deepens",desc:"Risk appetite globally gone. Startup valuations fall 40-60%. Zomato/Swiggy/new-age companies most at risk.",sev:"hi",stocks:"Eternal (Zomato): -24.1% · worst of all 76"},
+       {title:"Rate cycle delayed 2 years",desc:"RBI was expected to cut 75-100bps. Now hiking. ALL rate-sensitive re-rate: banks, RE, NBFCs lose 2-year tailwind.",sev:"cr",stocks:"Bajaj Finance: -15.6% · HDFC Life: -10.9%"}]
+    ]
+  }
+};
+
+// ============ CASCADE RENDER ============
+const catKeys = Object.keys(CASCADES);
+let activeCat = 'fuel';
+
+function buildCatTabs() {
+  const el = document.getElementById('catTabs');
+  catKeys.forEach(k => {
+    const c = CASCADES[k];
+    const btn = document.createElement('button');
+    btn.className = 'ct' + (k === activeCat ? ' act' : '');
+    btn.innerHTML = c.icon + ' ' + c.title;
+    btn.style.setProperty('--ct-color', c.color);
+    btn.onclick = () => { activeCat = k; document.querySelectorAll('.ct').forEach(b => b.classList.remove('act')); btn.classList.add('act'); renderCascade(); };
+    el.appendChild(btn);
+  });
+}
+
+const LEVEL_LABELS = ['Level 1 — Primary Shock', 'Level 2 — Direct Consequences', 'Level 3 — Second-Order Effects', 'Level 4 — Third-Order Effects', 'Level 5 — Systemic / Long-Term'];
+const SEV_BADGE = { cr: ['bc-cr', 'Critical'], hi: ['bc-hi', 'High impact'], md: ['bc-md', 'Medium'], po: ['bc-po', 'Positive'] };
+const SEV_CLS = { cr: 'cr-s', hi: 'hi-s', md: 'md-s', po: 'po-s' };
+
+function renderCascade() {
+  const c = CASCADES[activeCat];
+  const wrap = document.getElementById('cascWrap');
+  let html = '';
+  c.levels.forEach((lvl, i) => {
+    html += `<div class="casc-level">
+      <div class="casc-lvl-hdr">${LEVEL_LABELS[i]}</div>
+      <div class="casc-cards ${i === 0 ? 'l1-g' : 'l2-g'}">`;
+    lvl.forEach(card => {
+      const [bc, bl] = SEV_BADGE[card.sev];
+      const sc = SEV_CLS[card.sev];
+      html += `<div class="cc ${sc} ${i === 0 ? 'l1' : ''}">
+        <div class="cc-badge ${bc}">${bl}</div>
+        <div class="cc-ttl">${card.title}</div>
+        <div class="cc-desc">${card.desc}</div>
+        ${card.stocks ? `<div class="cc-stocks">${card.stocks}</div>` : ''}
+      </div>`;
+    });
+    html += '</div></div>';
+    if (i < c.levels.length - 1) html += '<div class="casc-arrow">↓ &nbsp; ↓ &nbsp; ↓ &nbsp; ↓</div>';
+  });
+  wrap.innerHTML = html;
+}
+
+// ============ STOCKS DATA ============
+const STOCKS = [
+  ["HDFC Bank","HDFCBANK","Banking",923,817,-11.48],
+  ["ICICI Bank","ICICIBANK","Banking",1406,1254.8,-10.75],
+  ["SBI","SBIN","Banking",1206,1047,-13.18],
+  ["Axis Bank","AXISBANK","Banking",1358,1197.3,-11.83],
+  ["Kotak Bank","KOTAKBANK","Banking",423.65,366.85,-13.41],
+  ["IndusInd Bank","INDUSINDBK","Banking",931.9,814.4,-12.61],
+  ["Bank of Baroda","BANKBARODA","Banking",292.55,281.05,-3.93],
+  ["Bajaj Finance","BAJFINANCE","NBFC",1012.75,855.05,-15.57],
+  ["Bajaj Finserv","BAJAJFINSV","NBFC",2045,1738,-15.01],
+  ["Shriram Finance","SHRIRAMFIN","NBFC",1080,1003.6,-7.07],
+  ["Cholamandalam","CHOLAFIN","NBFC",1713,1514,-11.62],
+  ["SBI Cards","SBICARD","NBFC",771.95,704.9,-8.68],
+  ["Muthoot Finance","MUTHOOTFIN","NBFC",3496.9,3333.2,-4.68],
+  ["SBI Life","SBILIFE","Insurance",2042.4,1904.4,-6.76],
+  ["HDFC Life","HDFCLIFE","Insurance",702.5,625.75,-10.93],
+  ["LIC","LICI","Insurance",868.8,772.7,-11.06],
+  ["ICICI Lombard","ICICIGI","Insurance",1916,1837.1,-4.12],
+  ["TCS","TCS","IT",2716,2410.5,-11.25],
+  ["Infosys","INFY","IT",1370,1248.3,-8.88],
+  ["HCL Tech","HCLTECH","IT",1464,1325.4,-9.47],
+  ["Wipro","WIPRO","IT",213,197.6,-7.23],
+  ["Reliance","RELIANCE","Energy",1431,1380.7,-3.51],
+  ["ONGC","ONGC","Energy",273,264.1,-3.26],
+  ["HPCL","HINDPETRO","Energy",451.6,368.75,-18.35],
+  ["BPCL","BPCL","Energy",374.35,319.3,-14.71],
+  ["IOC","IOC","Energy",174.95,156.54,-10.52],
+  ["GAIL","GAIL","Energy",164.2,147.78,-9.99],
+  ["Petronet LNG","PETRONET","Energy",294.15,286.3,-2.67],
+  ["Oil India","OIL","Energy",463.8,470.55,1.46],
+  ["NTPC","NTPC","Power",368.75,384.45,4.26],
+  ["Power Grid","POWERGRID","Power",299.3,300.95,0.55],
+  ["Tata Power","TATAPOWER","Power",381.4,394.95,3.55],
+  ["Adani Green","ADANIGREEN","Power",982.65,861.35,-12.34],
+  ["Coal India","COALINDIA","Power",422.25,467,10.60],
+  ["Maruti","MARUTI","Auto",15031,12591,-16.23],
+  ["Mahindra","MAHINDRA","Auto",3509.7,2931.1,-16.48],
+  ["Bajaj Auto","BAJAJ-AUTO","Auto",9651,8875,-8.04],
+  ["Hero MotoCorp","HEROMOTOCO","Auto",5490,5206,-5.17],
+  ["Eicher Motors","EICHERMOT","Auto",7981,6741,-15.54],
+  ["IndiGo","INDIGO","Aviation",4970,4158.2,-16.33],
+  ["Tata Steel","TATASTEEL","Metals",205.5,183.51,-10.70],
+  ["JSW Steel","JSWSTEEL","Metals",1246,1119.3,-10.17],
+  ["Hindalco","HINDALCO","Metals",892.9,910.05,1.92],
+  ["Vedanta","VEDL","Metals",679.8,689.55,1.43],
+  ["UltraTech","ULTRACEMCO","Cement",12955,10616,-18.05],
+  ["Grasim","GRASIM","Cement",2902.1,2568.6,-11.49],
+  ["Ambuja Cement","AMBUJACEM","Cement",523.7,425.35,-18.78],
+  ["Sun Pharma","SUNPHARMA","Pharma",1696,1801.6,6.23],
+  ["Dr Reddys","DRREDDY","Pharma",1266,1292.3,2.08],
+  ["Cipla","CIPLA","Pharma",1350,1314.7,-2.61],
+  ["Apollo Hospitals","APOLLOHOSP","Healthcare",7590,7550,-0.53],
+  ["HUL","HINDUNILVR","FMCG",2309.3,2160,-6.46],
+  ["ITC","ITC","FMCG",318.45,301.45,-5.34],
+  ["Nestle","NESTLEIND","FMCG",1281,1202.2,-6.15],
+  ["Dabur","DABUR","FMCG",511.1,453.5,-11.27],
+  ["Marico","MARICO","FMCG",773.7,752.4,-2.75],
+  ["Tata Consumer","TATACONSUM","FMCG",1133.5,1083.6,-4.40],
+  ["Godrej Consumer","GODREJCP","FMCG",1203.8,1027.9,-14.61],
+  ["Bharti Airtel","BHARTIARTL","Telecom",2028,1803.4,-11.08],
+  ["L&T","LT","Infra",4210,3439,-18.31],
+  ["Havells","HAVELLS","Infra",1417.1,1310.2,-7.55],
+  ["Polycab","POLYCAB","Infra",7650,7193.5,-5.97],
+  ["Dixon Tech","DIXON","Infra",11750,10338,-12.02],
+  ["Voltas","VOLTAS","Infra",1540,1414.2,-8.17],
+  ["HAL","HAL","Defence",4230,3914.4,-7.46],
+  ["BEL","BEL","Defence",442,439.4,-0.59],
+  ["Solar Industries","SOLARINDS","Defence",13100,14251,8.79],
+  ["Titan","TITAN","Retail",4167.1,4073.2,-2.25],
+  ["Trent","TRENT","Retail",4215,3487.8,-17.25],
+  ["Eternal (Zomato)","ETERNAL","Retail",284,215.68,-24.06],
+  ["Asian Paints","ASIANPAINT","Paints",2399,2196.8,-8.43],
+  ["Pidilite","PIDILITIND","Paints",1479,1340,-9.40],
+  ["DLF","DLF","Real Estate",643,542.75,-15.59],
+  ["Adani Enterprises","ADANIENT","Conglomerate",2170,1961.1,-9.63],
+  ["Adani Ports","ADANIPORTS","Conglomerate",1545,1363.2,-11.77],
+];
+
+function retColor(r) {
+  if (r >= 0) return '#3fb950';
+  if (r >= -5) return '#e3b341';
+  if (r >= -10) return '#f97316';
+  if (r >= -15) return '#f85149';
+  return '#991b1b';
+}
+
+function renderStocks() {
+  const sec = document.getElementById('secFilter').value;
+  const filtered = sec === 'all' ? STOCKS : STOCKS.filter(s => s[2] === sec);
+  const sorted = [...filtered].sort((a, b) => a[5] - b[5]);
+  const maxAbs = Math.max(...sorted.map(d => Math.abs(d[5])));
+  const tbody = document.getElementById('stockTbody');
+  tbody.innerHTML = sorted.map(d => {
+    const r = d[5];
+    const col = retColor(r);
+    const bw = (Math.abs(r) / maxAbs * 100).toFixed(0);
+    const sg = r >= 0 ? '+' : '';
+    const fmt = v => v >= 1000 ? '₹' + (v / 1000).toFixed(1) + 'k' : '₹' + v.toFixed(0);
+    return `<tr>
+      <td><span class="sn">${d[0]}</span><span class="tk">${d[1]}</span></td>
+      <td><span class="sb">${d[2]}</span></td>
+      <td style="text-align:right;color:var(--tx2);font-size:11px">${fmt(d[3])}</td>
+      <td style="text-align:right;color:var(--tx2);font-size:11px">${fmt(d[4])}</td>
+      <td><div class="mbc"><div class="mbb"><div class="mbf" style="width:${bw}%;background:${col}"></div></div>
+        <span class="rv" style="color:${col}">${sg}${r.toFixed(1)}%</span></div></td>
+    </tr>`;
+  }).join('');
+}
+
+// ============ SECTOR CHART ============
+function buildSectorChart() {
+  const sd = {};
+  STOCKS.forEach(d => { if (!sd[d[2]]) sd[d[2]] = {s:0,c:0}; sd[d[2]].s += d[5]; sd[d[2]].c++; });
+  const avgs = Object.entries(sd).map(([k,v]) => ({n:k, a:v.s/v.c})).sort((a,b) => a.a - b.a);
+  const ctx = document.getElementById('sectorChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: avgs.map(a => a.n),
+      datasets: [{
+        data: avgs.map(a => parseFloat(a.a.toFixed(1))),
+        backgroundColor: avgs.map(a => a.a >= 0 ? '#3fb95033' : '#f8514933'),
+        borderColor: avgs.map(a => a.a >= 0 ? '#3fb950' : '#f85149'),
+        borderWidth: 1,
+        borderRadius: 3,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      indexAxis: 'y',
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ' ' + ctx.raw.toFixed(1) + '%' } } },
+      scales: {
+        x: { ticks: { color: '#6e7681', font: { family: 'JetBrains Mono', size: 10 }, callback: v => v + '%' }, grid: { color: '#21262d' } },
+        y: { ticks: { color: '#8b949e', font: { size: 10 } }, grid: { display: false } }
+      }
+    }
+  });
+}
+
+// ============ CRUDE SCENARIO CHART ============
+function buildScenChart() {
+  const ctx = document.getElementById('crudeScenChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['$70', '$80', '$89\n(now)', '$100', '$110', '$120', '$130'],
+      datasets: [
+        { label: 'Nifty 50', data: [26500, 25200, 23800, 22800, 22000, 21200, 20000], borderColor: '#79c0ff', borderWidth: 2, tension: 0.3, pointRadius: 4, pointBackgroundColor: '#79c0ff' },
+        { label: 'Coal India', data: [380, 400, 422, 445, 455, 467, 480], borderColor: '#3fb950', borderWidth: 2, tension: 0.3, pointRadius: 4, pointBackgroundColor: '#3fb950' },
+        { label: 'IndiGo', data: [5800, 5400, 4970, 4500, 4200, 3900, 3500], borderColor: '#f85149', borderWidth: 2, tension: 0.3, pointRadius: 4, pointBackgroundColor: '#f85149' },
+        { label: 'HPCL', data: [520, 490, 452, 400, 375, 340, 300], borderColor: '#e3b341', borderWidth: 2, tension: 0.3, pointRadius: 4, pointBackgroundColor: '#e3b341' },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: '#8b949e', font: { size: 10 }, boxWidth: 10 } } },
+      scales: {
+        x: { ticks: { color: '#6e7681', font: { size: 10 } }, grid: { color: '#21262d' } },
+        y: { ticks: { color: '#6e7681', font: { size: 10, family: 'JetBrains Mono' } }, grid: { color: '#21262d' } }
+      }
+    }
+  });
+}
+
+// ============ CAT SUMMARY ============
+function buildCatSummary() {
+  const rows = [
+    { cat: 'Fuel & Energy', hurt: 'HPCL -18.3%, Ambuja -18.8%, IndiGo -16.3%', help: 'Coal India +10.6%, NTPC +4.3%', crude: 'Critical' },
+    { cat: 'Trade & Currency', hurt: 'All importers · DLF · Bajaj Finance', help: 'IT sector +8-12% relative · Pharma exporters', crude: 'High' },
+    { cat: 'Inflation & Rates', hurt: 'Real Estate, NBFC, Consumer Discretionary', help: 'None · pure negative', crude: 'Critical' },
+    { cat: 'Supply Chain', hurt: 'Paints, FMCG, Cement, Autos', help: 'Coal India, Fertilizer cos, domestic energy', crude: 'High' },
+    { cat: 'Capital Markets', hurt: 'All mid/small cap · NBFCs · Aviation', help: 'IT, Pharma, Defence', crude: 'High' },
+  ];
+  document.getElementById('catSummary').innerHTML = rows.map(r => `
+    <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--bd)">
+      <div style="font-size:11px;font-weight:600;color:var(--tx);margin-bottom:4px">${r.cat}</div>
+      <div style="font-size:10px;color:#f85149;margin-bottom:2px;font-family:'JetBrains Mono',monospace">↓ ${r.hurt}</div>
+      <div style="font-size:10px;color:#3fb950;font-family:'JetBrains Mono',monospace">↑ ${r.help}</div>
+    </div>`).join('');
+}
+
+// ============ FORECAST ============
+const FORECASTS = [
+  { sec: 'Defence', why: 'War premium continues. Solar Industries, BEL, HAL get order flow benefit.', tgt: '+2-4%', bias: 'bull' },
+  { sec: 'Power (Coal)', why: 'Coal India as domestic energy security play. NTPC/Power Grid: regulated, stable.', tgt: '+1-3%', bias: 'bull' },
+  { sec: 'Pharma', why: 'Defensive + USD export advantage. Sun Pharma, Dr Reddys beat market.', tgt: '+1-2%', bias: 'bull' },
+  { sec: 'IT', why: 'Rupee at ₹87+ = EPS upgrade. Relative outperformance vs Nifty.', tgt: '0 to +2%', bias: 'bull' },
+  { sec: 'FMCG', why: 'Volume pressure + cost inflation. Defensive but not safe. Watch HUL Q4 guide.', tgt: '-1 to +1%', bias: 'neut' },
+  { sec: 'Telecom', why: 'Airtel: some resilience but high capex + rising cost of debt concern.', tgt: '-1 to +1%', bias: 'neut' },
+  { sec: 'Metals', why: 'Hindalco, Vedanta hold (export+commodity). Tata Steel/JSW: more pressure.', tgt: '-2 to +1%', bias: 'neut' },
+  { sec: 'Banking', why: 'NIM pressure + rate hike fear. Kotak, Axis, HDFC Bank stay under pressure.', tgt: '-3 to -5%', bias: 'bear' },
+  { sec: 'NBFC', why: 'Bajaj Finance, Cholamandalam: cost of funds up, growth guidance cut likely.', tgt: '-4 to -6%', bias: 'bear' },
+  { sec: 'Auto', why: 'Input cost + demand slowdown double whammy. M&M, Maruti: channel checks soft.', tgt: '-3 to -5%', bias: 'bear' },
+  { sec: 'Real Estate', why: 'Rate hike + EMI affordability kills volumes. DLF, Lodha: new launches deferred.', tgt: '-4 to -6%', bias: 'bear' },
+  { sec: 'Cement', why: 'Worst sector: cost + demand both weak. UltraTech, Ambuja: Q4 misses ahead.', tgt: '-5 to -8%', bias: 'bear' },
+  { sec: 'Aviation', why: 'IndiGo: ATF at ₹130k/kl crushes unit economics. Potential Q4 loss guidance.', tgt: '-5 to -8%', bias: 'bear' },
+  { sec: 'Retail/Zomato', why: 'Eternal: consumer wallet under maximum pressure. Discretionary first to go.', tgt: '-5 to -10%', bias: 'bear' },
+];
+
+function renderForecast() {
+  document.getElementById('forecastRows').innerHTML = FORECASTS.map(f => `
+    <div class="fc-row">
+      <div class="fc-sec">${f.sec}</div>
+      <div class="fc-why">${f.why}</div>
+      <div class="fc-tgt" style="color:${f.bias==='bull'?'#3fb950':f.bias==='bear'?'#f85149':'#79c0ff'}">${f.tgt}</div>
+      <div style="text-align:center"><span class="fc-bias bias-${f.bias}">${f.bias==='bull'?'Bullish':f.bias==='bear'?'Bearish':'Neutral'}</span></div>
+    </div>`).join('');
+}
+
+function buildTriggers() {
+  const items = [
+    { icon: '🕊', label: 'Iran-US ceasefire declared', impact: 'Crude -$25 · Nifty +10%', bull: true },
+    { icon: '🛢', label: 'OPEC+ emergency hike +2M bbl/day', impact: 'Crude -$12-15', bull: true },
+    { icon: '📦', label: 'US SPR release 60M bbl', impact: 'Crude -$6-8', bull: true },
+    { icon: '⚠', label: 'Hormuz closure confirmed', impact: 'Crude +$20 · Nifty -12%', bull: false },
+    { icon: '🏦', label: 'RBI emergency rate hike 50bps', impact: 'Nifty -5% · RE/NBFC -8%', bull: false },
+    { icon: '📉', label: 'India CAD data: -4%+ of GDP', impact: 'Rupee to ₹90 · FII exit', bull: false },
+  ];
+  document.getElementById('triggers').innerHTML = items.map(t => `
+    <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--bd)">
+      <span style="font-size:14px;flex-shrink:0;margin-top:1px">${t.icon}</span>
+      <div>
+        <div style="font-size:11px;font-weight:500;color:var(--tx)">${t.label}</div>
+        <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:${t.bull?'#3fb950':'#f85149'};margin-top:1px">${t.impact}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ============ INIT ============
+buildCatTabs();
+renderCascade();
+renderStocks();
+setTimeout(() => { buildSectorChart(); buildScenChart(); }, 100);
+buildCatSummary();
+renderForecast();
+buildTriggers();
+</script>
+</body>
+</html>

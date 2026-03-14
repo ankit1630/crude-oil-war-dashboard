@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nifty 100 · War Impact Tracker · Feb 17 – Mar 13 2026</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f4f0;color:#1a1a1a;font-size:14px}
+  .header{background:#1a1a1a;color:#fff;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .header h1{font-size:18px;font-weight:600;letter-spacing:-0.3px}
+  .header .sub{font-size:12px;color:#888;margin-top:3px}
+  .war-badge{background:#dc2626;color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;letter-spacing:0.5px}
+  .container{max-width:1100px;margin:0 auto;padding:20px 16px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+  .stat{background:#fff;border-radius:10px;padding:14px 16px;border:1px solid #e8e6e0}
+  .stat-l{font-size:11px;color:#888;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.3px}
+  .stat-v{font-size:22px;font-weight:600}
+  .stat-v.neg{color:#dc2626}
+  .stat-v.pos{color:#16a34a}
+  .sector-chart{background:#fff;border-radius:10px;padding:16px;border:1px solid #e8e6e0;margin-bottom:20px}
+  .sector-chart h3{font-size:13px;font-weight:600;color:#444;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.3px}
+  .sec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 20px}
+  .sec-row{display:flex;align-items:center;gap:8px}
+  .sec-name{font-size:12px;width:120px;flex-shrink:0;color:#444}
+  .sec-bar-wrap{flex:1;height:12px;background:#f0ece4;border-radius:6px;overflow:hidden}
+  .sec-bar{height:100%;border-radius:6px}
+  .sec-val{font-size:12px;font-weight:600;min-width:46px;text-align:right;flex-shrink:0}
+  .table-card{background:#fff;border-radius:10px;border:1px solid #e8e6e0;overflow:hidden}
+  .table-toolbar{padding:12px 16px;display:flex;gap:10px;align-items:center;border-bottom:1px solid #e8e6e0;flex-wrap:wrap}
+  .toolbar-filters{display:flex;flex-wrap:wrap;gap:5px;flex:1}
+  .fb{font-size:11px;padding:4px 10px;border-radius:20px;border:1px solid #d8d4cc;cursor:pointer;background:#fff;color:#666;transition:all 0.15s}
+  .fb:hover{border-color:#888;color:#333}
+  .fb.act{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+  .toolbar-right{display:flex;gap:8px}
+  input[type=text]{padding:6px 10px;border-radius:6px;border:1px solid #d8d4cc;font-size:12px;width:200px;outline:none}
+  input[type=text]:focus{border-color:#888}
+  select{padding:6px 8px;border-radius:6px;border:1px solid #d8d4cc;font-size:12px;background:#fff;cursor:pointer;outline:none}
+  table{width:100%;border-collapse:collapse}
+  thead th{padding:8px 12px;font-size:11px;font-weight:600;color:#888;border-bottom:1px solid #e8e6e0;text-transform:uppercase;letter-spacing:0.3px;text-align:left;white-space:nowrap;background:#faf9f6}
+  th.r{text-align:right}
+  tbody td{padding:8px 12px;border-bottom:1px solid #f0ece4;font-size:13px}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover td{background:#faf9f6}
+  .ticker{font-size:10px;color:#888;margin-left:4px}
+  .sbadge{font-size:10px;padding:1px 6px;border-radius:3px;background:#f0ece4;color:#666;border:1px solid #e0dcd4}
+  .ret-cell{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+  .mini-bar-wrap{width:56px;height:5px;background:#f0ece4;border-radius:3px;overflow:hidden;flex-shrink:0}
+  .mini-bar{height:100%;border-radius:3px}
+  .ret-val{font-weight:600;font-size:13px;min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+  .footer{text-align:center;font-size:11px;color:#999;margin-top:16px;padding-bottom:24px}
+  .empty{text-align:center;padding:32px;color:#888;font-size:13px}
+  @media(max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .sec-grid{grid-template-columns:1fr}
+    .toolbar-right{flex-direction:column}
+    input[type=text]{width:150px}
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>Nifty 100 · War Impact Tracker</h1>
+    <div class="sub">Feb 17 open → Mar 13 2026 close &nbsp;·&nbsp; 76 stocks &nbsp;·&nbsp; Real Fyers data</div>
+  </div>
+  <span class="war-badge">Iran–US–Israel War · Feb 28 2026</span>
+</div>
+
+<div class="container">
+
+  <div class="stats" id="statsRow"></div>
+
+  <div class="sector-chart">
+    <h3>Average return by sector</h3>
+    <div class="sec-grid" id="secGrid"></div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-toolbar">
+      <div class="toolbar-filters" id="filters"></div>
+      <div class="toolbar-right">
+        <input type="text" id="search" placeholder="Search..." oninput="render()">
+        <select id="sortSel" onchange="render()">
+          <option value="ra">Worst first</option>
+          <option value="rd">Best first</option>
+          <option value="na">A to Z</option>
+          <option value="sa">By sector</option>
+        </select>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%">Stock</th>
+          <th style="width:15%">Sector</th>
+          <th class="r" style="width:13%">Feb 17 open</th>
+          <th class="r" style="width:13%">Mar 13 close</th>
+          <th class="r" style="width:13%">Change ₹</th>
+          <th class="r" style="width:18%">25-day return</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="footer">76 stocks tracked &nbsp;·&nbsp; War started Feb 28 2026 (Iran–US–Israel) &nbsp;·&nbsp; Data via Fyers API &nbsp;·&nbsp; Generated Mar 13 2026</div>
+</div>
+
+<script>
+const DATA = [
+  ["HDFC Bank","HDFCBANK","Banking",923,817,-11.48],
+  ["ICICI Bank","ICICIBANK","Banking",1406,1254.8,-10.75],
+  ["SBI","SBIN","Banking",1206,1047,-13.18],
+  ["Axis Bank","AXISBANK","Banking",1358,1197.3,-11.83],
+  ["Kotak Bank","KOTAKBANK","Banking",423.65,366.85,-13.41],
+  ["IndusInd Bank","INDUSINDBK","Banking",931.9,814.4,-12.61],
+  ["Bank of Baroda","BANKBARODA","Banking",292.55,281.05,-3.93],
+  ["Bajaj Finance","BAJFINANCE","NBFC",1012.75,855.05,-15.57],
+  ["Bajaj Finserv","BAJAJFINSV","NBFC",2045,1738,-15.01],
+  ["Shriram Finance","SHRIRAMFIN","NBFC",1080,1003.6,-7.07],
+  ["Cholamandalam","CHOLAFIN","NBFC",1713,1514,-11.62],
+  ["SBI Cards","SBICARD","NBFC",771.95,704.9,-8.68],
+  ["Muthoot Finance","MUTHOOTFIN","NBFC",3496.9,3333.2,-4.68],
+  ["SBI Life","SBILIFE","Insurance",2042.4,1904.4,-6.76],
+  ["HDFC Life","HDFCLIFE","Insurance",702.5,625.75,-10.93],
+  ["LIC","LICI","Insurance",868.8,772.7,-11.06],
+  ["ICICI Lombard","ICICIGI","Insurance",1916,1837.1,-4.12],
+  ["TCS","TCS","IT",2716,2410.5,-11.25],
+  ["Infosys","INFY","IT",1370,1248.3,-8.88],
+  ["HCL Tech","HCLTECH","IT",1464,1325.4,-9.47],
+  ["Wipro","WIPRO","IT",213,197.6,-7.23],
+  ["Reliance","RELIANCE","Energy",1431,1380.7,-3.51],
+  ["ONGC","ONGC","Energy",273,264.1,-3.26],
+  ["HPCL","HINDPETRO","Energy",451.6,368.75,-18.35],
+  ["BPCL","BPCL","Energy",374.35,319.3,-14.71],
+  ["IOC","IOC","Energy",174.95,156.54,-10.52],
+  ["GAIL","GAIL","Energy",164.2,147.78,-9.99],
+  ["Petronet LNG","PETRONET","Energy",294.15,286.3,-2.67],
+  ["Oil India","OIL","Energy",463.8,470.55,1.46],
+  ["NTPC","NTPC","Power",368.75,384.45,4.26],
+  ["Power Grid","POWERGRID","Power",299.3,300.95,0.55],
+  ["Tata Power","TATAPOWER","Power",381.4,394.95,3.55],
+  ["Adani Green","ADANIGREEN","Power",982.65,861.35,-12.34],
+  ["Coal India","COALINDIA","Power",422.25,467,10.60],
+  ["Maruti","MARUTI","Auto",15031,12591,-16.23],
+  ["Mahindra","MAHINDRA","Auto",3509.7,2931.1,-16.48],
+  ["Bajaj Auto","BAJAJ-AUTO","Auto",9651,8875,-8.04],
+  ["Hero MotoCorp","HEROMOTOCO","Auto",5490,5206,-5.17],
+  ["Eicher Motors","EICHERMOT","Auto",7981,6741,-15.54],
+  ["IndiGo","INDIGO","Aviation",4970,4158.2,-16.33],
+  ["Tata Steel","TATASTEEL","Metals",205.5,183.51,-10.70],
+  ["JSW Steel","JSWSTEEL","Metals",1246,1119.3,-10.17],
+  ["Hindalco","HINDALCO","Metals",892.9,910.05,1.92],
+  ["Vedanta","VEDL","Metals",679.8,689.55,1.43],
+  ["UltraTech Cement","ULTRACEMCO","Cement",12955,10616,-18.05],
+  ["Grasim","GRASIM","Cement",2902.1,2568.6,-11.49],
+  ["Ambuja Cement","AMBUJACEM","Cement",523.7,425.35,-18.78],
+  ["Sun Pharma","SUNPHARMA","Pharma",1696,1801.6,6.23],
+  ["Dr Reddys","DRREDDY","Pharma",1266,1292.3,2.08],
+  ["Cipla","CIPLA","Pharma",1350,1314.7,-2.61],
+  ["Apollo Hospitals","APOLLOHOSP","Healthcare",7590,7550,-0.53],
+  ["HUL","HINDUNILVR","FMCG",2309.3,2160,-6.46],
+  ["ITC","ITC","FMCG",318.45,301.45,-5.34],
+  ["Nestle","NESTLEIND","FMCG",1281,1202.2,-6.15],
+  ["Dabur","DABUR","FMCG",511.1,453.5,-11.27],
+  ["Marico","MARICO","FMCG",773.7,752.4,-2.75],
+  ["Tata Consumer","TATACONSUM","FMCG",1133.5,1083.6,-4.40],
+  ["Godrej Consumer","GODREJCP","FMCG",1203.8,1027.9,-14.61],
+  ["Bharti Airtel","BHARTIARTL","Telecom",2028,1803.4,-11.08],
+  ["L and T","LT","Infra",4210,3439,-18.31],
+  ["Havells","HAVELLS","Infra",1417.1,1310.2,-7.55],
+  ["Polycab","POLYCAB","Infra",7650,7193.5,-5.97],
+  ["Dixon Tech","DIXON","Infra",11750,10338,-12.02],
+  ["Voltas","VOLTAS","Infra",1540,1414.2,-8.17],
+  ["HAL","HAL","Defence",4230,3914.4,-7.46],
+  ["BEL","BEL","Defence",442,439.4,-0.59],
+  ["Solar Industries","SOLARINDS","Defence",13100,14251,8.79],
+  ["Titan","TITAN","Retail",4167.1,4073.2,-2.25],
+  ["Trent","TRENT","Retail",4215,3487.8,-17.25],
+  ["Eternal (Zomato)","ETERNAL","Retail",284,215.68,-24.06],
+  ["Asian Paints","ASIANPAINT","Paints",2399,2196.8,-8.43],
+  ["Pidilite","PIDILITIND","Paints",1479,1340,-9.40],
+  ["DLF","DLF","Real Estate",643,542.75,-15.59],
+  ["Adani Enterprises","ADANIENT","Conglomerate",2170,1961.1,-9.63],
+  ["Adani Ports","ADANIPORTS","Conglomerate",1545,1363.2,-11.77],
+];
+
+const SECTORS = ['All', ...new Set(DATA.map(d => d[2]))];
+let activeSec = 'All';
+
+function retColor(r) {
+  if (r >= 0) return '#16a34a';
+  if (r >= -5) return '#ca8a04';
+  if (r >= -10) return '#ea580c';
+  if (r >= -15) return '#dc2626';
+  return '#991b1b';
+}
+
+function buildStats() {
+  const g = DATA.filter(d => d[5] > 0).length;
+  const l = DATA.filter(d => d[5] < 0).length;
+  const avg = (DATA.reduce((a, d) => a + d[5], 0) / DATA.length).toFixed(1);
+  const best = DATA.reduce((a, d) => d[5] > a[5] ? d : a, DATA[0]);
+  const worst = DATA.reduce((a, d) => d[5] < a[5] ? d : a, DATA[0]);
+  document.getElementById('statsRow').innerHTML =
+    '<div class="stat"><div class="stat-l">Stocks tracked</div><div class="stat-v">76</div></div>' +
+    '<div class="stat"><div class="stat-l">Average return</div><div class="stat-v neg">' + avg + '%</div></div>' +
+    '<div class="stat"><div class="stat-l">Gainers / Losers</div><div class="stat-v"><span class="pos">' + g + '</span> <span style="color:#bbb">/</span> <span class="neg">' + l + '</span></div></div>' +
+    '<div class="stat"><div class="stat-l">Best: ' + best[0] + '</div><div class="stat-v pos">+' + best[5].toFixed(1) + '%</div></div>';
+}
+
+function buildSectors() {
+  const sd = {};
+  DATA.forEach(d => {
+    if (!sd[d[2]]) sd[d[2]] = { s: 0, c: 0 };
+    sd[d[2]].s += d[5]; sd[d[2]].c++;
+  });
+  const avgs = Object.entries(sd).map(([k, v]) => ({ n: k, a: v.s / v.c })).sort((a, b) => b.a - a.a);
+  const mx = Math.max(...avgs.map(a => Math.abs(a.a)));
+  document.getElementById('secGrid').innerHTML = avgs.map(s => {
+    const col = retColor(s.a);
+    const w = (Math.abs(s.a) / mx * 100).toFixed(1);
+    const sg = s.a >= 0 ? '+' : '';
+    return '<div class="sec-row"><div class="sec-name">' + s.n + '</div>' +
+      '<div class="sec-bar-wrap"><div class="sec-bar" style="width:' + w + '%;background:' + col + '"></div></div>' +
+      '<div class="sec-val" style="color:' + col + '">' + sg + s.a.toFixed(1) + '%</div></div>';
+  }).join('');
+}
+
+function buildFilters() {
+  const c = document.getElementById('filters');
+  SECTORS.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'fb' + (s === 'All' ? ' act' : '');
+    const n = s === 'All' ? DATA.length : DATA.filter(d => d[2] === s).length;
+    b.textContent = s + ' (' + n + ')';
+    b.onclick = () => {
+      activeSec = s;
+      document.querySelectorAll('.fb').forEach(x => x.classList.remove('act'));
+      b.classList.add('act');
+      render();
+    };
+    c.appendChild(b);
+  });
+}
+
+function render() {
+  const q = document.getElementById('search').value.toLowerCase();
+  const sv = document.getElementById('sortSel').value;
+  let f = DATA.filter(d => {
+    const ms = activeSec === 'All' || d[2] === activeSec;
+    const mq = !q || d[0].toLowerCase().includes(q) || d[1].toLowerCase().includes(q) || d[2].toLowerCase().includes(q);
+    return ms && mq;
+  });
+  if (sv === 'ra') f.sort((a, b) => a[5] - b[5]);
+  else if (sv === 'rd') f.sort((a, b) => b[5] - a[5]);
+  else if (sv === 'na') f.sort((a, b) => a[0].localeCompare(b[0]));
+  else f.sort((a, b) => a[2].localeCompare(b[2]) || a[5] - b[5]);
+
+  const mx = f.length ? Math.max(...f.map(d => Math.abs(d[5]))) : 1;
+  const tb = document.getElementById('tbody');
+
+  if (!f.length) {
+    tb.innerHTML = '<tr><td colspan="6" class="empty">No stocks found</td></tr>';
+    return;
+  }
+
+  tb.innerHTML = f.map(d => {
+    const r = d[5];
+    const col = retColor(r);
+    const bw = (Math.abs(r) / mx * 100).toFixed(0);
+    const sg = r >= 0 ? '+' : '';
+    const chg = (d[4] - d[3]).toFixed(1);
+    const chgSg = chg >= 0 ? '+' : '';
+    const fmt = v => v >= 1000 ? '&#8377;' + (v / 1000).toFixed(1) + 'k' : '&#8377;' + v.toFixed(0);
+    return '<tr>' +
+      '<td><span style="font-weight:600">' + d[0] + '</span><span class="ticker">' + d[1] + '</span></td>' +
+      '<td><span class="sbadge">' + d[2] + '</span></td>' +
+      '<td style="text-align:right;font-variant-numeric:tabular-nums">' + fmt(d[3]) + '</td>' +
+      '<td style="text-align:right;font-variant-numeric:tabular-nums">' + fmt(d[4]) + '</td>' +
+      '<td style="text-align:right;color:' + col + ';font-variant-numeric:tabular-nums">' + chgSg + chg + '</td>' +
+      '<td><div class="ret-cell"><div class="mini-bar-wrap"><div class="mini-bar" style="width:' + bw + '%;background:' + col + '"></div></div>' +
+      '<span class="ret-val" style="color:' + col + '">' + sg + r.toFixed(1) + '%</span></div></td>' +
+      '</tr>';
+  }).join('');
+}
+
+buildStats();
+buildSectors();
+buildFilters();
+render();
+</script>
+</body>
+</html>
